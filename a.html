@@ -2,149 +2,258 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Tic Tac Toe Game</title>
+    <title>Virtual Makeover Studio</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
             text-align: center;
-            background: #ffe4ef;
-            margin-top: 40px;
+            color: #803653;
         }
 
-        h1 {
-            color: #d63384;
+        header {
+            background: #d96b91;
+            color: white;
+            padding: 20px;
         }
 
-        #board {
-            display: grid;
-            grid-template-columns: repeat(3, 90px);
-            gap: 10px;
-            justify-content: center;
-            margin: 30px auto;
+        header h1 {
+            margin: 0;
         }
 
-        .cell {
-            width: 90px;
-            height: 90px;
+        .container {
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 20px;
             background: white;
-            border: 2px solid #d63384;
-            border-radius: 12px;
-            font-size: 35px;
-            color: #d63384;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #e8b8ca;
+        }
+
+        .face {
+            width: 190px;
+            height: 230px;
+            margin: 20px auto;
+            background: #f5c9a9;
+            border-radius: 48% 48% 45% 45%;
+            position: relative;
+            border: 3px solid #e5a98c;
+        }
+
+        .hair {
+            position: absolute;
+            top: -8px;
+            left: -10px;
+            width: 204px;
+            height: 90px;
+            background: #39251e;
+            border-radius: 100px 100px 35px 35px;
+            z-index: 1;
+        }
+
+        .eye {
+            position: absolute;
+            top: 95px;
+            width: 15px;
+            height: 8px;
+            background: #39251e;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .left-eye {
+            left: 48px;
+        }
+
+        .right-eye {
+            right: 48px;
+        }
+
+        .blush {
+            position: absolute;
+            top: 135px;
+            width: 35px;
+            height: 17px;
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 2;
+        }
+
+        .left-blush {
+            left: 20px;
+        }
+
+        .right-blush {
+            right: 20px;
+        }
+
+        .lips {
+            position: absolute;
+            top: 158px;
+            left: 75px;
+            width: 40px;
+            height: 17px;
+            background: #d94c78;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        h3 {
+            margin-top: 25px;
+        }
+
+        .colors {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px;
+        }
+
+        .color {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid white;
             cursor: pointer;
+            box-shadow: 0 1px 5px #aaa;
         }
 
-        #status {
-            font-size: 20px;
-            color: #9c2760;
+        .color:hover {
+            transform: scale(1.15);
         }
 
-        button.reset {
-            background: #d63384;
+        .action {
+            background: #d96b91;
             color: white;
             border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
+            padding: 12px 22px;
+            margin: 8px;
+            border-radius: 20px;
             cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action:hover {
+            background: #ad426a;
+        }
+
+        footer {
+            padding: 15px;
+            color: #a45b79;
         }
     </style>
 </head>
 
 <body>
 
-    <h1>🎮 Tic Tac Toe</h1>
-    <h3>Player X vs Player O</h3>
+<header>
+    <h1>💄 Virtual Makeover Studio</h1>
+    <p>Create Your Own Beauty Look!</p>
+</header>
 
-    <div id="board">
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
+<div class="container">
+
+    <h2>My Makeover</h2>
+
+    <div class="face">
+        <div class="hair" id="hair"></div>
+
+        <div class="eye left-eye"></div>
+        <div class="eye right-eye"></div>
+
+        <div class="blush left-blush" id="leftBlush"></div>
+        <div class="blush right-blush" id="rightBlush"></div>
+
+        <div class="lips" id="lips"></div>
     </div>
 
-    <h2 id="status">Player X's Turn</h2>
+    <h3>💋 Choose Lipstick</h3>
 
-    <button class="reset" onclick="resetGame()">
-        Restart Game
+    <div class="colors">
+        <button class="color" style="background:#d94c78"
+        onclick="changeLip('#d94c78')"></button>
+
+        <button class="color" style="background:#a83255"
+        onclick="changeLip('#a83255')"></button>
+
+        <button class="color" style="background:#e8758d"
+        onclick="changeLip('#e8758d')"></button>
+
+        <button class="color" style="background:#b76e79"
+        onclick="changeLip('#b76e79')"></button>
+    </div>
+
+    <h3>🌸 Choose Blush</h3>
+
+    <div class="colors">
+        <button class="color" style="background:#f08080"
+        onclick="changeBlush('#f08080')"></button>
+
+        <button class="color" style="background:#e6a0a8"
+        onclick="changeBlush('#e6a0a8')"></button>
+
+        <button class="color" style="background:#db7093"
+        onclick="changeBlush('#db7093')"></button>
+
+        <button class="color" style="background:#ffb6c1"
+        onclick="changeBlush('#ffb6c1')"></button>
+    </div>
+
+    <h3>💇 Choose Hairstyle Color</h3>
+
+    <div class="colors">
+        <button class="color" style="background:#39251e"
+        onclick="changeHair('#39251e')"></button>
+
+        <button class="color" style="background:#8b4513"
+        onclick="changeHair('#8b4513')"></button>
+
+        <button class="color" style="background:#d2691e"
+        onclick="changeHair('#d2691e')"></button>
+
+        <button class="color" style="background:#222222"
+        onclick="changeHair('#222222')"></button>
+    </div>
+
+    <button class="action" onclick="resetLook()">
+        Reset Look
     </button>
 
-    <script>
-        let cells = document.querySelectorAll(".cell");
-        let statusText = document.getElementById("status");
+</div>
 
-        let currentPlayer = "X";
-        let gameActive = true;
+<footer>
+    Made with ❤️ | Virtual Makeover Studio
+</footer>
 
-        let winPatterns = [
-            [0,1,2], [3,4,5], [6,7,8],
-            [0,3,6], [1,4,7], [2,5,8],
-            [0,4,8], [2,4,6]
-        ];
+<script>
 
-        cells.forEach(cell => {
-            cell.addEventListener("click", function() {
+    function changeLip(color) {
+        document.getElementById("lips").style.background = color;
+    }
 
-                if (cell.innerText !== "" || !gameActive)
-                    return;
+    function changeBlush(color) {
+        document.getElementById("leftBlush").style.background = color;
+        document.getElementById("rightBlush").style.background = color;
+    }
 
-                cell.innerText = currentPlayer;
+    function changeHair(color) {
+        document.getElementById("hair").style.background = color;
+    }
 
-                checkWinner();
-            });
-        });
+    function resetLook() {
+        changeLip("#d94c78");
+        changeBlush("#f08080");
+        changeHair("#39251e");
+    }
 
-        function checkWinner() {
-
-            let winner = false;
-
-            winPatterns.forEach(pattern => {
-                let [a, b, c] = pattern;
-
-                if (
-                    cells[a].innerText !== "" &&
-                    cells[a].innerText === cells[b].innerText &&
-                    cells[b].innerText === cells[c].innerText
-                ) {
-                    winner = true;
-                }
-            });
-
-            if (winner) {
-                statusText.innerText =
-                    "🎉 Player " + currentPlayer + " Wins!";
-                gameActive = false;
-                return;
-            }
-
-            let draw = [...cells].every(cell =>
-                cell.innerText !== ""
-            );
-
-            if (draw) {
-                statusText.innerText = "Match Draw!";
-                gameActive = false;
-                return;
-            }
-
-            currentPlayer = currentPlayer === "X" ? "O" : "X";
-
-            statusText.innerText =
-                "Player " + currentPlayer + "'s Turn";
-        }
-
-        function resetGame() {
-            cells.forEach(cell => cell.innerText = "");
-            currentPlayer = "X";
-            gameActive = true;
-            statusText.innerText = "Player X's Turn";
-        }
-    </script>
+</script>
 
 </body>
 </html>
