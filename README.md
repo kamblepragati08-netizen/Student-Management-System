@@ -23,7 +23,9 @@ Users can customize their beauty look using different colors and styles and down
 - 📥 Download Makeover Image
 - ↩ Undo Option
 - ♻️ Reset Option
+## 🖼️ Project Preview
 
+![Virtual Makeover Studio Preview](images/makeover-preview.png)
 ## 🛠️ Technologies Used
 
 - HTML5
