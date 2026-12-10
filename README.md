@@ -25,7 +25,7 @@ Users can customize their beauty look using different colors and styles and down
 - ♻️ Reset Option
 ## 🖼️ Project Preview
 
-![Virtual Makeover Studio Preview]("C:\Users\Student\Downloads\Virtual Makeover Studio.html")
+![Virtual Makeover Studio Preview](C:\Users\Student\Pictures\Screenshots\IMAGE.jpg)
 ## 🛠️ Technologies Used
 
 - HTML5
